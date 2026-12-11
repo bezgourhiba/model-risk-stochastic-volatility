@@ -14,7 +14,7 @@ A desk sells a one-year at-the-money call in a simulated Heston market. It recei
 
 ## Results
 
-The market is simulated with $v_0 = \theta = 0.04$, $\kappa = 2$, $\xi = 0.3$, $\rho = -0.7$, $S_0 = K = 100$, $T = 1$ year and $r = 2\%$. P&L is in currency per option, at maturity.
+The market is simulated with $v_0 = \theta = 0.04$, $\kappa = 2$, $\xi = 0.3$, $\rho = -0.7$, $S_0 = K = 100$, $T = 1$ year and $r$ = 2%. P&L is in currency per option, at maturity.
 
 - **The correlation term is the largest effect.** With daily rebalancing, the standard deviation of the P&L is **1.39** for rule C against **1.90** for the plain Heston delta B. That is 0.506 less per option (95% bootstrap interval [0.493, 0.520]), or 26.6%. The 5% quantile also improves, from −3.32 to −2.44.
 - **Against the Black–Scholes hedge**, rule C lowers the standard deviation from 1.58 to 1.39 (0.183, interval [0.170, 0.195]). The model's own delta, B, is riskier than both.
@@ -25,7 +25,7 @@ These numbers describe one option and one set of known parameters. Rules B and C
 ## What the notebook does
 
 1. Prices the call with QuantLib's analytic Heston engine and with a vectorised Fourier pricer (Lewis's formula with a Black–Scholes control variate). Over 445 states the largest difference between the two is $5.5 \times 10^{-9}$, and the pricer's sensitivities are checked against finite differences.
-2. Derives the three hedge ratios, including $h^C = \partial C/\partial S + \frac{\rho\xi}{S}\,\partial C/\partial v$, and compares them on the initial contract.
+2. Derives the three hedge ratios, including $h^C = \partial C/\partial S + \frac{\rho\xi}{S} \partial C/\partial v$, and compares them on the initial contract.
 3. Simulates 20,000 Heston paths (full truncation scheme, four steps a day) and runs the desk's cash account with daily and weekly rebalancing.
 4. Reports the mean, standard error, standard deviation and 5% quantile of the P&L, with paired bootstrap intervals.
 5. Explains the results with two control markets (constant variance; zero correlation) and an attribution of the P&L to variance shocks.
